@@ -1,0 +1,75 @@
+﻿<Window x:Class="App10.AdmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:App10"
+        mc:Ignorable="d"
+        Title="Администратор" Height="450" Width="800">
+    <Grid>
+        
+
+        <StackPanel Orientation="Horizontal"
+                    Margin="10,10,10,360">
+            <TextBlock Name="FIOBlock"
+                       FontSize="26" 
+                       HorizontalAlignment="Left"
+                       Margin="10" 
+                       TextWrapping="Wrap" 
+                       Text="ФИО"  
+                       VerticalAlignment="Top"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical"
+                    Margin="50,100,50,30">
+            
+            
+            <Grid>
+                <TextBlock Text="Комплектующие"
+                           FontSize="18"
+                           HorizontalAlignment="Left"/>
+
+                <ComboBox Name="Filter"
+                          Width="200"
+                          HorizontalAlignment="Right"
+                          Margin="0,0,40,0">
+                    <ComboBoxItem Content=""/>
+                </ComboBox>
+                <Button Name="AddBtn"
+                        HorizontalAlignment="Right"
+                        Width="25"
+                        Content="+"
+                        FontSize="14"
+                        FontWeight="Black" Click="AddBtn_Click"/>
+
+            </Grid>
+            <DataGrid Height="280" 
+                      Name="Table">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Наименование"
+                                        Binding="{Binding Name}"/>
+                    
+                    <DataGridTextColumn Header="Категория"
+                                        Binding="{Binding Category}"/>
+                    
+                    <DataGridTextColumn Header="Последняя поставка"
+                                        Binding="{Binding Last}"/>
+                    
+                    <DataGridTextColumn Header="Остаток"
+                                        Binding="{Binding Ostatok}"/>
+                    
+                    <DataGridTextColumn Header="Стоимость"
+                                        Binding="{Binding Price}"/>
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </StackPanel>
+
+
+
+
+
+
+    </Grid>
+</Window>
