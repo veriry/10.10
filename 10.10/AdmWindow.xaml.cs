@@ -23,13 +23,15 @@ namespace App10
     {
         _1010Context db = new _1010Context();
         private string _name;
+        private int _id;
 
         List<Table> tables = new List<Table>();
         List<Комплектующее> comp = new List<Комплектующее>();
-        public AdmWindow(string name)
+        public AdmWindow(string name, int id)
         {
             InitializeComponent();
             _name = name;
+            _id = id;
 
             LoadData();
         }
@@ -62,17 +64,24 @@ namespace App10
             Table.ItemsSource = data.Select(
                 n => new
                 {
-                    Name = n.Name,
-                    Category = n.Category,
-                    Last = n.Last,
-                    Ostatok = n.Ostatok,
-                    Price = n.Price
+                    Название = n.Name,
+                    Категория = n.Category,
+                    Последняя_поставка = n.Last,
+                    Остаток = n.Ostatok,
+                    Цена = n.Price
                 }
 
 
                 );
             
-
+            if (_id  == 3)
+            {
+                GridPanel.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                GridPanel.Visibility = Visibility.Visible;
+            }
         }
 
         class Data_
@@ -91,12 +100,23 @@ namespace App10
                 Ostatok = ostatok;
                 Price = price;
             }
+
+            
         }
 
         private void AddBtn_Click(object sender, RoutedEventArgs e)
         {
             AddItem add = new AddItem();
             if ( add.ShowDialog() == true )
+            {
+                LoadData();
+            }
+        }
+
+        private void AddBtnCln_Click(object sender, RoutedEventArgs e)
+        {
+            AddZakaz add = new AddZakaz();
+            if (add.ShowDialog() == true)
             {
                 LoadData();
             }

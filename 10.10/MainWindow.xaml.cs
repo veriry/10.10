@@ -29,11 +29,12 @@ namespace _10._10
         {
             try
             {
-                var l = db.УчетныеДанныеs.FirstOrDefault(u => u.Логин == LogBox.Text ||  u.Пароль == PassBox.Text);
+                var l = db.УчетныеДанныеs.FirstOrDefault(u => u.Логин == LogBox.Text &&  u.Пароль == PassBox.Text);
                 string name = db.Пользовательs.FirstOrDefault(p => p.Код == l.КодПользователя).Фио;
+                int id = db.Пользовательs.FirstOrDefault(p => p.КодРоли == l.КодПользователя).КодРоли;
                 if (l != null)
                 {
-                    AdmWindow admWindow = new AdmWindow(name);
+                    AdmWindow admWindow = new AdmWindow(name, id);
                     admWindow.Show();
                     this.Hide();
                 }

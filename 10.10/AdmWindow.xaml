@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:App10"
         mc:Ignorable="d"
-        Title="Администратор" Height="450" Width="800">
+        Title="Администратор" Height="480" Width="800">
     <Grid>
         
 
@@ -21,20 +21,29 @@
         </StackPanel>
 
         <StackPanel Orientation="Vertical"
-                    Margin="50,100,50,30">
-            
-            
+                    Margin="50,100,50,30"
+                    Visibility="Visible">
+
+            <Grid Margin="5" 
+                  Visibility="Visible"
+                  x:Name="GridPanel">
+                <TextBox Name="PoiskBox"
+                         Width="280"
+                         HorizontalAlignment="Left"
+                         Height="25"
+                         FontSize="12"/>
+                <ComboBox Name="FilterBox"
+                          Width="280"
+                          HorizontalAlignment="Right">
+                    <ComboBoxItem Content="Статус"/>
+                    <ComboBoxItem Content="Дата"/>
+                    <ComboBoxItem Content="Тип устройства"/>
+                </ComboBox>
+            </Grid>
             <Grid>
                 <TextBlock Text="Комплектующие"
                            FontSize="18"
                            HorizontalAlignment="Left"/>
-
-                <ComboBox Name="Filter"
-                          Width="200"
-                          HorizontalAlignment="Right"
-                          Margin="0,0,40,0">
-                    <ComboBoxItem Content=""/>
-                </ComboBox>
                 <Button Name="AddBtn"
                         HorizontalAlignment="Right"
                         Width="25"
@@ -43,32 +52,47 @@
                         FontWeight="Black" Click="AddBtn_Click"/>
 
             </Grid>
-            <DataGrid Height="280" 
-                      Name="Table">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="Наименование"
-                                        Binding="{Binding Name}"/>
-                    
-                    <DataGridTextColumn Header="Категория"
-                                        Binding="{Binding Category}"/>
-                    
-                    <DataGridTextColumn Header="Последняя поставка"
-                                        Binding="{Binding Last}"/>
-                    
-                    <DataGridTextColumn Header="Остаток"
-                                        Binding="{Binding Ostatok}"/>
-                    
-                    <DataGridTextColumn Header="Стоимость"
-                                        Binding="{Binding Price}"/>
-                </DataGrid.Columns>
-
-            </DataGrid>
+            <DataGrid Height="277" 
+                      Name="Table"/>
 
         </StackPanel>
 
 
 
+        <StackPanel Orientation="Vertical"
+                    Margin="50,100,50,30"
+                    Visibility="Collapsed">
 
+            
+            <Grid>
+                <TextBlock Text="Список заявок"
+                           FontSize="18"
+                           HorizontalAlignment="Left"/>
+                <Button Name="AddBtnCln"
+                        HorizontalAlignment="Right"
+                        Width="25"
+                        Content="+"
+                        FontSize="14"
+                        FontWeight="Black" Click="AddBtnCln_Click"/>
+
+            </Grid>
+            <DataGrid Height="255" 
+                      Name="TableCln">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Заявка"
+                                        Binding="{Binding Name}"/>
+
+                    <DataGridTextColumn Header="Статус заявки"
+                                        Binding="{Binding Category}"/>
+
+                    <DataGridTextColumn Header="Комментарий мастера"
+                                        Binding="{Binding Last}"/>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </StackPanel>
 
 
     </Grid>
